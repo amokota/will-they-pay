@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Will they pay on time?</title>
+<style>
+:root{--ink:#17241f;--soft:#56645e;--line:#d5ddd8;--bg:#f3f6f4;--card:#fff;--low:#1c7a4d;--medium:#99600a;--high:#b3321f;--c:var(--ink)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:56px 20px 72px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-size:18px;margin:32px 0 10px}
+p{margin:0 0 12px}.soft{color:var(--soft)}
+.search{position:relative;margin:28px 0 8px}
+label{display:block;font-weight:600;margin-bottom:8px}
+input{width:100%;font:inherit;font-size:19px;padding:14px 16px;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:inherit}
+input:focus-visible,a:focus-visible{outline:3px solid #7fb8a0;outline-offset:2px}
+[role=listbox]{position:absolute;z-index:2;left:0;right:0;top:100%;margin:6px 0 0;padding:6px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 30px #17241f22;max-height:340px;overflow:auto}
+[role=option]{padding:10px 12px;border-radius:6px;cursor:pointer;overflow-wrap:anywhere}
+[role=option][aria-selected=true]{background:#e3ece7}
+[role=option] small{color:var(--soft);display:block}
+article{margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px}
+.low{--c:var(--low)}.medium{--c:var(--medium)}.high{--c:var(--high)}
+.name{font-size:21px;font-weight:600;overflow-wrap:anywhere;margin:0}
+.verdict{font-size:clamp(26px,5vw,34px);font-weight:700;line-height:1.2;color:var(--c);margin:18px 0 8px}
+ul{margin:0;padding-left:22px}li{margin:6px 0}
+svg{display:block;width:100%;height:auto;font:13px "Segoe UI",system-ui,sans-serif}
+a{color:inherit}
+footer{margin-top:36px;font-size:15px;color:var(--soft)}
+@media(max-width:520px){main{padding-top:32px}article{padding:20px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Will they pay on time?</h1>
+<p class="soft">Check a large UK company before you agree to work for it. Scores come from the payment reports it has to publish by law.</p>
+<div class="search">
+<label for="q">Company name or number</label>
+<input id="q" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list">
+<ul id="list" role="listbox" aria-label="Matching companies" hidden></ul>
+</div>
+<div id="out" aria-live="polite"></div>
+<footer>
+<p>The score is an estimate about all of a company’s suppliers together, not a promise about your invoice. Small companies do not have to report, so they are not here.</p>
+<p>Data: UK government, Check when businesses pay invoices. <span id="date"></span></p>
+</footer>
+</main>
+<script src="data.sample.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
